@@ -26,7 +26,7 @@ export default function BusinessSetup({company,supabase}:Props){
   if(rec.error){setError(rec.error.message);setBusy(false);return}
   const ids=[...new Set<string>((rec.data||[]).map((x:any)=>String(x.module_id)))];
   if(ids.length){const up=await supabase.from("company_modules").upsert(ids.map(id=>({company_id:company.id,module_id:id,is_enabled:true,enabled_at:new Date().toISOString()})),{onConflict:"company_id,module_id"});if(up.error){setError(up.error.message);setBusy(false);return}}
-  await supabase.from("module_activation_history").insert(ids.filter(id=>!enabled.includes(id)).map(module_id=>({company_id:company.id,module_id:module_id,action:"enabled",note:"Enabled from business type recommendations"})));
+  await supabase.from("module_activation_history").insert(ids.filter(id=>!enabled.includes(id)).map((module_id)=>({company_id:company.id,module_id,action:"enabled",note:"Enabled from business type recommendations"})));
   setNotice("Business types saved. Recommended modules have been enabled; existing data is preserved.");await load();
  }
  async function toggleModule(id:string,next:boolean){
