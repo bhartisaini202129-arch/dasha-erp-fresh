@@ -34,7 +34,7 @@ export default function BusinessSetup({company,supabase}:Props){
   if(!next){const blockers=deps.filter(d=>d.depends_on_module_id===id&&enabled.includes(d.module_id));if(blockers.length){setError("Cannot deactivate: "+blockers.map(d=>modules.find(m=>m.id===d.module_id)?.name||"another module").join(", ")+" depends on this module.");setBusy(false);return}}
   const {error}=await supabase.from("company_modules").upsert({company_id:company.id,module_id:id,is_enabled:next,enabled_at:next?new Date().toISOString():null,disabled_at:next?null:new Date().toISOString(),updated_at:new Date().toISOString()},{onConflict:"company_id,module_id"});
   if(error){setError(error.message);setBusy(false);return}
-  const hist=await supabase.from("module_activation_history").insert({company_id:company.id,module_id,action:next?"enabled":"disabled",note:"Changed in Company Module Configuration"});
+  const hist=await supabase.from("module_activation_history").insert({company_id:company.id,module_id:id,action:next?"enabled":"disabled",note:"Changed in Company Module Configuration"});
   if(hist.error){setError(hist.error.message);setBusy(false);return}
   setNotice(module.name+(next?" activated":" deactivated")+". Data has not been deleted.");await load();
  }
