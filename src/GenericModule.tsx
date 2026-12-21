@@ -35,7 +35,8 @@ const statuses:Record<string,string[]>={sales_orders:["draft","pending approval"
 export default function GenericModule({moduleKey,company,supabase}:{moduleKey:string;company:any;supabase:any}){
  const cfg=configs[moduleKey]; const [rows,setRows]=useState<any[]>([]),[busy,setBusy]=useState(false),[error,setError]=useState(""),[query,setQuery]=useState(""),[statusFilter,setStatusFilter]=useState(""),[modal,setModal]=useState(false),[editing,setEditing]=useState<any>(null),[detail,setDetail]=useState<any>(null),[form,setForm]=useState<any>({}),[view,setView]=useState<"table"|"board">("table"),[page,setPage]=useState(1),[lookups,setLookups]=useState<Record<string,any[]>>({});
  const pageSize=12;
- const [orderItems,setOrderItems]=useState<any[]>([]);\n const [genericItems,setGenericItems]=useState<any[]>([]);
+ const [orderItems,setOrderItems]=useState<any[]>([]);
+ const [genericItems,setGenericItems]=useState<any[]>([]);
  const [detailItems,setDetailItems]=useState<any[]>([]);
  const [customerInfo,setCustomerInfo]=useState<any>(null);
  async function load(){if(!cfg||!company?.id||!supabase)return;setBusy(true);setError("");let q=supabase.from(cfg.table).select("*").eq("company_id",company.id);if(cfg.date)q=q.order(cfg.date,{ascending:false,nullsFirst:false});else q=q.order("created_at",{ascending:false,nullsFirst:false});const {data,error}=await q.limit(1000);if(error)setError(error.message);else setRows(data||[]);setBusy(false)}
